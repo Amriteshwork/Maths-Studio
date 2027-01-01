@@ -19,6 +19,9 @@ Typed answers are read as algebra, so any order of terms and factors is accepted
 Chapter 5, **I’m Up and Down, and Round and Round**, is complete: seven lessons on circles with points to drag, Exercise Sets 5.1–5.6, the
 end-of-chapter exercises, and full proofs of all twelve theorems.
 
+Chapter 6, **Measuring Space: Perimeter and Area**, is complete: seven lessons (π, arcs and tracks, areas, Heron and Brahmagupta, squaring, circles),
+Exercise Sets 6.1–6.3, the end-of-chapter exercises, and full proofs of all formulas, including those that the book postpones.
+
 Chapter 9, **Propositions and their Converses**, is complete in the same format: four lessons, Exercise Set 9.1, worked solutions, practice and a
 summary.
 
@@ -91,6 +94,7 @@ src/
     ch3/           Chapter 3: same structure; exact fractions use lib/rational.ts, number lines use components/NumLine.tsx
     ch4/           Chapter 4: same structure; typed algebra is checked with lib/expr.ts
     ch5/           Chapter 5: same structure; circle maths is in lib/circle.ts, points on a circle use components/CircleBoard.tsx
+    ch6/           Chapter 6: same structure; curves are lists of points from lib/curve.ts, drawn with components/Pic.tsx
     ch13/          Chapter 13: same structure; equations use lib/linear.ts
     ch14/          Chapter 14: same structure; 3D pictures use lib/solid.ts and components/Scene.tsx
 ```

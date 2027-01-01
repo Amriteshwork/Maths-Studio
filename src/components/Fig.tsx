@@ -9,11 +9,23 @@ interface Seg {
   label?: string
 }
 
+export interface FigCircle {
+  c: Pt
+  r: number
+  /** Coloured parts of the circle, anticlockwise from one angle to the other, in degrees. */
+  arcs?: { from: number; to: number; color: string }[]
+}
+export interface FigNote {
+  at: Pt
+  t: string
+  color?: string
+}
+
 interface Props {
   pts: Record<string, Pt>
   segs: Seg[]
   /** Angle arcs at vertex `at`, between the rays to p and q. */
-  arcs?: { at: string; p: string; q: string; color?: string; r?: number }[]
+  arcs?: { at: string; p: string; q: string; color?: string; r?: number; big?: boolean }[]
   /** Right-angle squares. */
   rights?: { at: string; p: string; q: string }[]
   fill?: string[]
@@ -21,23 +33,28 @@ interface Props {
   polys?: { at: string[]; color: string }[]
   /** Points that are drawn without a name. */
   hide?: string[]
+  circles?: FigCircle[]
+  /** Short texts inside the figure. */
+  notes?: FigNote[]
   w?: number
   h?: number
   title: string
 }
 
 /** A geometry figure in ordinary x-y coordinates, scaled to fit its box. */
-export function Fig({ pts, segs, arcs = [], rights = [], fill, polys = [], hide = [], w = 320, h = 240, title }: Props) {
-  const all = Object.values(pts)
+export function Fig({ pts, segs, arcs = [], rights = [], fill, polys = [], hide = [], circles = [], notes = [], w = 320, h = 240, title }: Props) {
+  const all = [...Object.values(pts), ...circles.flatMap(({ c, r }): Pt[] => [[c[0] - r, c[1] - r], [c[0] + r, c[1] + r]])]
   const xs = all.map((p) => p[0])
   const ys = all.map((p) => p[1])
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
   const pad = segs.some((g) => (g.label?.length ?? 0) > 2) ? 42 : 30
   const k = Math.min((w - 2 * pad) / Math.max(x1 - x0, 1e-6), (h - 2 * pad) / Math.max(y1 - y0, 1e-6))
-  const S = (name: string): Pt => [w / 2 + (pts[name][0] - (x0 + x1) / 2) * k, h / 2 - (pts[name][1] - (y0 + y1) / 2) * k]
+  const at = (p: Pt): Pt => [w / 2 + (p[0] - (x0 + x1) / 2) * k, h / 2 - (p[1] - (y0 + y1) / 2) * k]
+  const S = (name: string): Pt => at(pts[name])
   const names = Object.keys(pts)
-  const cx = names.reduce((t, n) => t + S(n)[0], 0) / names.length
-  const cy = names.reduce((t, n) => t + S(n)[1], 0) / names.length
+  // names stand outside: away from the centre of the circle, or from the middle of all points
+  const cx = circles.length ? at(circles[0].c)[0] : names.reduce((t, n) => t + S(n)[0], 0) / names.length
+  const cy = circles.length ? at(circles[0].c)[1] : names.reduce((t, n) => t + S(n)[1], 0) / names.length
   const unit = (a: Pt, b: Pt): Pt => {
     const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1
     return [(b[0] - a[0]) / d, (b[1] - a[1]) / d]
@@ -45,6 +62,18 @@ export function Fig({ pts, segs, arcs = [], rights = [], fill, polys = [], hide 
   const halo = { paintOrder: 'stroke', stroke: '#fff', strokeWidth: 4 } as const
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="svgbox" role="img" aria-label={title} style={{ maxWidth: w, background: '#fff', borderRadius: 12, border: '1px solid var(--line)', margin: '8px 0' }}>
+      {circles.map(({ c, r, arcs: cs = [] }, i) => {
+        const [x, y] = at(c)
+        const on = (deg: number) => at([c[0] + r * Math.cos((deg * Math.PI) / 180), c[1] + r * Math.sin((deg * Math.PI) / 180)]).join(',')
+        return (
+          <g key={i} fill="none">
+            <circle cx={x} cy={y} r={r * k} stroke="#64748b" strokeWidth={2} />
+            {cs.map((s, j) => (
+              <path key={j} d={`M${on(s.from)} A${r * k},${r * k} 0 ${s.to - s.from > 180 ? 1 : 0} 0 ${on(s.to)}`} stroke={s.color} strokeWidth={5} strokeLinecap="round" />
+            ))}
+          </g>
+        )
+      })}
       {fill && <polygon points={fill.map((n) => S(n).join(',')).join(' ')} fill="var(--brand-soft)" />}
       {polys.map((p, i) => (
         <polygon key={i} points={p.at.map((n) => S(n).join(',')).join(' ')} fill={p.color} opacity={0.35} />
@@ -54,8 +83,8 @@ export function Fig({ pts, segs, arcs = [], rights = [], fill, polys = [], hide 
         const u = unit(v, S(a.p))
         const t = unit(v, S(a.q))
         const r = a.r ?? 24
-        const sweep = u[0] * t[1] - u[1] * t[0] > 0 ? 1 : 0
-        return <path key={i} d={`M${v[0] + r * u[0]},${v[1] + r * u[1]} A${r},${r} 0 0 ${sweep} ${v[0] + r * t[0]},${v[1] + r * t[1]}`} fill="none" stroke={a.color ?? 'var(--c2)'} strokeWidth={3} />
+        const sweep = u[0] * t[1] - u[1] * t[0] > 0 !== !!a.big ? 1 : 0
+        return <path key={i} d={`M${v[0] + r * u[0]},${v[1] + r * u[1]} A${r},${r} 0 ${a.big ? 1 : 0} ${sweep} ${v[0] + r * t[0]},${v[1] + r * t[1]}`} fill="none" stroke={a.color ?? 'var(--c2)'} strokeWidth={3} />
       })}
       {rights.map((a, i) => {
         const v = S(a.at)
@@ -87,7 +116,7 @@ export function Fig({ pts, segs, arcs = [], rights = [], fill, polys = [], hide 
       })}
       {names.map((n) => {
         const p = S(n)
-        const o = unit([cx, cy], p)
+        const o: Pt = circles.length && Math.hypot(p[0] - cx, p[1] - cy) < 1 ? [0.75, 0.75] : unit([cx, cy], p)
         return (
           <g key={n}>
             <circle cx={p[0]} cy={p[1]} r={3.5} fill="#334155" />
@@ -99,6 +128,11 @@ export function Fig({ pts, segs, arcs = [], rights = [], fill, polys = [], hide 
           </g>
         )
       })}
+      {notes.map((n, i) => (
+        <text key={i} x={at(n.at)[0]} y={at(n.at)[1] + 5} textAnchor="middle" fontSize={14} fontWeight={700} fill={n.color ?? '#334155'} {...halo}>
+          {n.t}
+        </text>
+      ))}
     </svg>
   )
 }

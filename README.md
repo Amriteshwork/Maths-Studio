@@ -16,6 +16,9 @@ division lab, Exercise Sets 3.1–3.5, the end-of-chapter exercises, worked solu
 Chapter 4, **Exploring Algebraic Identities**, is complete: seven lessons with area models, algebra tiles and a cube that comes apart.
 Typed answers are read as algebra, so any order of terms and factors is accepted.
 
+Chapter 5, **I’m Up and Down, and Round and Round**, is complete: seven lessons on circles with points to drag, Exercise Sets 5.1–5.6, the
+end-of-chapter exercises, and full proofs of all twelve theorems.
+
 Chapter 9, **Propositions and their Converses**, is complete in the same format: four lessons, Exercise Set 9.1, worked solutions, practice and a
 summary.
 
@@ -87,6 +90,7 @@ src/
     ch1/           Chapter 1: same structure; coordinate planes use components/Plane.tsx and lib/points.ts
     ch3/           Chapter 3: same structure; exact fractions use lib/rational.ts, number lines use components/NumLine.tsx
     ch4/           Chapter 4: same structure; typed algebra is checked with lib/expr.ts
+    ch5/           Chapter 5: same structure; circle maths is in lib/circle.ts, points on a circle use components/CircleBoard.tsx
     ch13/          Chapter 13: same structure; equations use lib/linear.ts
     ch14/          Chapter 14: same structure; 3D pictures use lib/solid.ts and components/Scene.tsx
 ```

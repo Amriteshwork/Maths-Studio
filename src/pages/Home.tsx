@@ -45,11 +45,6 @@ export default function Home() {
                   </Link>
                 )
               })}
-              <div className="chapter-card soon">
-                <div className="chno">More chapters</div>
-                <h3>Coming soon</h3>
-                <div className="muted small">New chapters slot into the same lesson format as they are added.</div>
-              </div>
             </div>
           </section>
         ))}

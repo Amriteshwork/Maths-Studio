@@ -1331,11 +1331,6 @@ a.chapter-card:hover {
   box-shadow: 0 8px 28px rgba(20, 24, 50, 0.12);
 }
 
-.chapter-card.soon {
-  opacity: 0.55;
-  border-style: dashed;
-  box-shadow: none;
-}
 
 .chapter-card .chno {
   font-weight: 800;

@@ -25,6 +25,10 @@ Exercise Sets 6.1–6.3, the end-of-chapter exercises, and full proofs of all fo
 Chapter 7, **The Mathematics of Maybe: Introduction to Probability**, is complete: seven lessons with coins, dice, samples and trees that run in the browser,
 Exercise Sets 7.1–7.4, the end-of-chapter exercises, and proofs of the rules for trees and of the Law of Large Numbers for a coin.
 
+Chapter 8, **Predicting What Comes Next: Exploring Sequences and Progressions**, is complete: seven lessons (sequences, explicit and recursive rules,
+arithmetic progressions, sums, geometric progressions, fractals), Exercise Sets 8.1–8.3, the exercises inside the text, the end-of-chapter exercises,
+and full proofs, including the sum formulas for every AP and GP that the book leaves out.
+
 Chapter 9, **Propositions and their Converses**, is complete in the same format: four lessons, Exercise Set 9.1, worked solutions, practice and a
 summary.
 
@@ -99,6 +103,7 @@ src/
     ch5/           Chapter 5: same structure; circle maths is in lib/circle.ts, points on a circle use components/CircleBoard.tsx
     ch6/           Chapter 6: same structure; curves are lists of points from lib/curve.ts, drawn with components/Pic.tsx
     ch7/           Chapter 7: same structure; tree diagrams and their probabilities come from lib/chance.ts
+    ch8/           Chapter 8: same structure; typed formulas in n are read by lib/sequence.ts
     ch13/          Chapter 13: same structure; equations use lib/linear.ts
     ch14/          Chapter 14: same structure; 3D pictures use lib/solid.ts and components/Scene.tsx
 ```

@@ -85,7 +85,7 @@ export const gaps: Solution[] = [
     label: 'Small things in the chapter',
     q: ['Some small places in the book need a correction or a decision.'],
     idea: 'Read exactly.',
-    steps: [s(r`**Pages 163 and 164:** $\frac{1}{6} = 0.1666\ldots$ is written as 0.16, 0.166 and 16.6%. Rounded correctly it is 0.17, 0.167 and 16.7%, as on page 161.`), s('**Page 167, Question 2 (ii):** “between −5 and +5” is not clear. With both ends there are 11 numbers, and without them there are 9. We use both ends, and say so in the question.'), s('**Page 171, Question 7:** the table begins with “less than 4000” and “4001 to 9000”. A tyre that lasts exactly 4000 km has no place. We read the second column as “4000 to 9000”.'), s('**Page 163:** 600 mangoes for 1500 students is an estimate. It also assumes that one class is like the whole school. Young and old students may like different fruits!')],
+    steps: [s(r`**Pages 163 and 164:** $\frac{1}{6} = 0.1666\ldots$ is written as 0.16, 0.166 and 16.6%. Rounded correctly it is 0.17, 0.167 and 16.7%, as on page 161.`), s('**Page 168, Question 2 (ii):** “between −5 and +5” is not clear. With both ends there are 11 numbers, and without them there are 9. We use both ends, and say so in the question.'), s('**Page 171, Question 7:** the table begins with “less than 4000” and “4001 to 9000”. A tyre that lasts exactly 4000 km has no place. We read the second column as “4000 to 9000”.'), s('**Page 163:** 600 mangoes for 1500 students is an estimate. It also assumes that one class is like the whole school. Young and old students may like different fruits!')],
     answer: 'Four small notes for the margin',
   },
 ]

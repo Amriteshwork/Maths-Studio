@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Frame, T } from '../../components/Frame'
 import { paths, type Twig } from '../../lib/chance'
 import { plain } from '../../lib/rational'
 
@@ -9,17 +10,6 @@ export const RED = '#dc2626'
 export const ORANGE = '#c2570c'
 const INK = '#1e2235'
 const GREY = '#94a3b8'
-
-export const Frame = ({ title, w, h, children }: { title: string; w: number; h: number; children: ReactNode }) => (
-  <svg viewBox={`0 0 ${w} ${h}`} className="svgbox" role="img" aria-label={title} style={{ maxWidth: w, background: '#fff', borderRadius: 12, border: '1px solid var(--line)', margin: '8px 0' }}>
-    {children}
-  </svg>
-)
-export const T = ({ x, y, children, size = 13, fill = INK, anchor = 'middle', bold = true }: { x: number; y: number; children: ReactNode; size?: number; fill?: string; anchor?: 'start' | 'middle' | 'end'; bold?: boolean }) => (
-  <text x={x} y={y} fontSize={size} fontWeight={bold ? 700 : 500} fill={fill} textAnchor={anchor}>
-    {children}
-  </text>
-)
 
 /** The scale from 0 to 1, with pointers. */
 export function ChanceScale({ marks = [] }: { marks?: { p: number; label: string; color?: string; row?: number }[] }) {

@@ -1,9 +1,10 @@
 import { useState } from 'react'
+import { Frame, T } from '../../components/Frame'
 import { Options } from '../../components/Options'
 import { Slider, Widget } from '../../components/ui'
 import { chance, draws, paths } from '../../lib/chance'
 import { plain, rat } from '../../lib/rational'
-import { BLUE, Cards, ChanceScale, Dart, Deck, Frame, FreqBars, GREEN, Grid36, ORANGE, PURPLE, RED, T, Tree } from './figures'
+import { BLUE, Cards, ChanceScale, Dart, Deck, FreqBars, GREEN, Grid36, ORANGE, PURPLE, RED, Tree } from './figures'
 
 const good = { color: 'var(--good)' }
 const pct = (x: number, d = 1) => `${(100 * x).toFixed(d)}%`

@@ -10,6 +10,9 @@ and 1.2, the end-of-chapter exercises, worked solutions, practice and a summary.
 Chapter 2, **Introduction to Linear Polynomials**, is complete: sections 2.1–2.6, every exercise set, the end-of-chapter exercises, full worked solutions to every textbook problem, an unlimited
 practice generator and a printable summary.
 
+Chapter 3, **The World of Numbers**, is complete: seven lessons from pebbles to real numbers, with number lines, a square root spiral and a long
+division lab, Exercise Sets 3.1–3.5, the end-of-chapter exercises, worked solutions, practice and a summary.
+
 Chapter 9, **Propositions and their Converses**, is complete in the same format: four lessons, Exercise Set 9.1, worked solutions, practice and a
 summary.
 
@@ -79,6 +82,7 @@ src/
     ch11/          Chapter 11: same structure, with the algorithms in algo.ts
     ch12/          Chapter 12: same structure; figures use components/G.tsx, draggable boards use components/DragBoard.tsx
     ch1/           Chapter 1: same structure; coordinate planes use components/Plane.tsx and lib/points.ts
+    ch3/           Chapter 3: same structure; exact fractions use lib/rational.ts, number lines use components/NumLine.tsx
     ch13/          Chapter 13: same structure; equations use lib/linear.ts
     ch14/          Chapter 14: same structure; 3D pictures use lib/solid.ts and components/Scene.tsx
 ```

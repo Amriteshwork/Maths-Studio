@@ -1,0 +1,85 @@
+import type { Solution } from '../../components/WorkedSolutions'
+import * as P from './proofs'
+
+/** Places where the chapter leaves something open, with the missing part. */
+export const gaps: Solution[] = [
+  {
+    id: 'gap-1',
+    label: 'Page 1: the proof of Statement 1',
+    q: ['“We have proved the first statement in an earlier grade.” Here is the proof again: if two sides of a triangle are equal, then the angles opposite them are equal.'],
+    idea: 'Cut the triangle into two congruent parts.',
+    steps: [{ t: 'For Statement 1 we use the bisector of ∠A and the SAS test. For its converse, Statement 2, we use the altitude and the AAS test.' }, { t: 'The two proofs look alike, but they start from different facts. That is why each direction needs its own proof.' }],
+    answer: 'Statement 1 is true. The proof of Statement 2 is in Think and Reflect, page 1.',
+    proofs: P.isosceles,
+  },
+  {
+    id: 'gap-2',
+    label: 'Page 2: why is 2³² + 1 not prime?',
+    q: ['Euler showed that $2^{2^5} + 1$ is composite. The book does not say how.'],
+    idea: 'Euler’s factor is 641. Write 641 in two clever ways.',
+    steps: [{ t: '$2^{32} + 1 = 4294967297 = 641 \\times 6700417$. You can check this with a calculator.' }, { t: 'The proof below finds it without a large division. It uses $641 = 5^4 + 2^4 = 5 \\times 2^7 + 1$.' }],
+    answer: '641 divides $2^{32} + 1$, so this number is not prime.',
+    proofs: P.fermat,
+  },
+  {
+    id: 'gap-3',
+    label: 'Page 3: only one repeating pair',
+    q: ['The book says: “a number cannot have more than one factor pair with repeating factors”. Why not?'],
+    idea: 'Suppose that f × f and g × g are both equal to n.',
+    steps: [{ t: 'If $g$ were smaller than $f$, then $g \\times g$ would be smaller than $f \\times f$. If it were larger, $g \\times g$ would be larger.' }, { t: 'But both products are $n$. So $g = f$.' }, { t: 'This is the step that makes the proof of Statement P complete.' }],
+    answer: 'Two different positive numbers cannot have the same square. So there is at most one pair $(f, f)$.',
+    proofs: [P.oddFactors[1]],
+  },
+  {
+    id: 'gap-4',
+    label: 'Page 4: which side is c?',
+    q: ['Example 5 states: “Let $a, b, c$ be the sidelengths of a triangle. If the triangle is right-angled, then $a^2 + b^2 = c^2$.” Is this true as it is written?'],
+    idea: 'Try the 3-4-5 triangle with its sides named in another order.',
+    steps: [
+      { t: 'Let $a = 5$, $b = 4$ and $c = 3$. This triangle is right-angled, because $3^2 + 4^2 = 5^2$.' },
+      { t: 'But $a^2 + b^2 = 25 + 16 = 41$, and $c^2 = 9$. So the statement fails: we have a **counterexample**!' },
+      { t: '**The missing words:** the right angle must be opposite the side $c$. In other words, $c$ is the longest side (the hypotenuse).' },
+      { t: 'The converse needs no extra words. If $a^2 + b^2 = c^2$, then $c$ is automatically the longest side, and the right angle is opposite it.' },
+    ],
+    answer: 'Complete theorem: if a triangle with sides $a, b, c$ has a right angle **opposite the side $c$**, then $a^2 + b^2 = c^2$.',
+    proofs: P.pythagorasConverse,
+  },
+  {
+    id: 'gap-5',
+    label: 'Page 5, Question 1: both directions for parallel lines',
+    q: ['Corresponding angles and parallel lines: how can we prove the statement and its converse without going round in a circle?'],
+    idea: 'First prove the converse, with a half turn. Then use it to prove the statement.',
+    steps: [
+      { t: 'In the solution of Question 1 we used the exterior angle of a triangle. But the angle sum of a triangle is itself proved with parallel lines. So it is better to have a proof that does not need it.' },
+      { t: 'A half turn about the midpoint of PQ exchanges the two lines. If they met on one side, they would also meet on the other side. Two lines cannot meet twice.' },
+      { t: 'For the other direction we need one basic fact: through a point there is only one line parallel to a given line.' },
+    ],
+    answer: 'Both statements are true. Neither proof below uses what it wants to show.',
+    proofs: P.parallels,
+  },
+  {
+    id: 'gap-6',
+    label: 'Page 6, Question 12: “no factors in common”',
+    q: ['“If $n$ and $n + 3$ have no factors in common …” Can two numbers have no common factor at all?'],
+    idea: 'Which number is a factor of every number?',
+    steps: [{ t: '1 is a factor of every whole number. So any two numbers have the common factor 1.' }, { t: 'Taken word for word, the “if” part is never true.' }, { t: 'The book means: no common factor **other than 1**. Such numbers are called co-prime.' }],
+    answer: 'Read: “If $n$ and $n + 3$ have no common factor other than 1 …”.',
+  },
+  {
+    id: 'gap-7',
+    label: 'Page 6, Question 13: why must such formulas fail?',
+    q: ['“There are no known neat expressions that generate only primes.” For $n^2 + n + 11$ we found a counterexample by trying. Can we find one for every expression $n^2 + n + c$?'],
+    idea: 'Choose n so that every term has the factor c.',
+    steps: [{ t: 'Put $n = c$. Then $n^2$, $n$ and $c$ are all multiples of $c$.' }, { t: 'For $c = 11$: $121 + 11 + 11 = 143 = 11 \\times 13$. For $c = 41$: $1681 + 41 + 41 = 1763 = 41 \\times 43$.' }, { t: 'For $4n^2 + 1$: if $n$ ends in 1, 4, 6 or 9, then $n^2$ ends in 1 or 6, $4n^2$ ends in 4, and $4n^2 + 1$ ends in 5. So it is a multiple of 5, and for $n > 1$ it is larger than 5 and not prime.' }],
+    answer: 'Yes. For $c > 1$, the value at $n = c$ is $c(c + 2)$, which is never prime.',
+    proofs: P.neverOnlyPrimes,
+  },
+  {
+    id: 'gap-8',
+    label: 'Page 2: what if the “if” part is false?',
+    q: ['P: “If it rains, then the road is wet.” On a dry day it does not rain. Does this day break the statement?'],
+    idea: 'When exactly is “if X then Y” broken?',
+    steps: [{ t: 'The statement promises something only for the case that it rains. On a dry day there is nothing to check.' }, { t: 'So “if X then Y” is false only if there is a case with **X true and Y false**. This is exactly what a counterexample is.' }, { t: 'That is why 10 is not a counterexample to “if a number is a multiple of 3, then it is a multiple of 6”: the “if” part is false for 10.' }],
+    answer: 'No. A case in which the “if” part is false can never break the statement.',
+  },
+]

@@ -1,0 +1,22 @@
+import type { Grade } from './types'
+import { chapter2 } from './ch2'
+import { chapter10 } from './ch10'
+import { chapter11 } from './ch11'
+import { chapter12 } from './ch12'
+import { chapter13 } from './ch13'
+import { chapter14 } from './ch14'
+import { chapter9 } from './ch9'
+
+export const grades: Grade[] = [
+  {
+    slug: 'class-9',
+    title: 'Class 9',
+    chapters: [chapter2, chapter9, chapter10, chapter11, chapter12, chapter13, chapter14],
+  },
+]
+
+export function findChapter(gradeSlug?: string, chapterSlug?: string) {
+  const grade = grades.find((g) => g.slug === gradeSlug)
+  const chapter = grade?.chapters.find((c) => c.slug === chapterSlug)
+  return { grade, chapter }
+}

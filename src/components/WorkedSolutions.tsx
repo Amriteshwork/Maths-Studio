@@ -129,7 +129,7 @@ export function WorkedSolutions({ sets }: { sets: SolutionSet[] }) {
 
       <h2 style={{ marginBottom: 0 }}>{set.title}</h2>
       <p className="muted small" style={{ marginTop: 4 }}>
-        Textbook {set.page} · {set.items.length} solutions
+        Textbook {set.page} · {set.items.length} {set.items.length === 1 ? 'solution' : 'solutions'}
       </p>
       <label className="row small no-print" style={{ cursor: 'pointer', width: 'fit-content' }}>
         <input type="checkbox" checked={stepwise} onChange={(e) => setStepwise(e.target.checked)} />

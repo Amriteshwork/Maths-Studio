@@ -13,6 +13,9 @@ practice generator and a printable summary.
 Chapter 3, **The World of Numbers**, is complete: seven lessons from pebbles to real numbers, with number lines, a square root spiral and a long
 division lab, Exercise Sets 3.1–3.5, the end-of-chapter exercises, worked solutions, practice and a summary.
 
+Chapter 4, **Exploring Algebraic Identities**, is complete: seven lessons with area models, algebra tiles and a cube that comes apart.
+Typed answers are read as algebra, so any order of terms and factors is accepted.
+
 Chapter 9, **Propositions and their Converses**, is complete in the same format: four lessons, Exercise Set 9.1, worked solutions, practice and a
 summary.
 
@@ -83,6 +86,7 @@ src/
     ch12/          Chapter 12: same structure; figures use components/G.tsx, draggable boards use components/DragBoard.tsx
     ch1/           Chapter 1: same structure; coordinate planes use components/Plane.tsx and lib/points.ts
     ch3/           Chapter 3: same structure; exact fractions use lib/rational.ts, number lines use components/NumLine.tsx
+    ch4/           Chapter 4: same structure; typed algebra is checked with lib/expr.ts
     ch13/          Chapter 13: same structure; equations use lib/linear.ts
     ch14/          Chapter 14: same structure; 3D pictures use lib/solid.ts and components/Scene.tsx
 ```

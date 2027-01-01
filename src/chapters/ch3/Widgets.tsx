@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { NumLine } from '../../components/NumLine'
+import { Options } from '../../components/Options'
 import { Table } from '../../components/Table'
 import { M } from '../../components/Tex'
 import { Slider, Widget } from '../../components/ui'
@@ -13,18 +14,6 @@ const [BLUE, ORANGE, , , , DEEP, , RED] = SERIES
 const good = { color: 'var(--good)' }
 const neg = (n: number) => String(n).replace('-', '−')
 const par = (n: number) => (n < 0 ? `(${neg(n)})` : String(n))
-
-function Options<T extends string>({ all, on, set, label }: { all: readonly T[]; on: T; set: (v: T) => void; label: string }) {
-  return (
-    <div className="row" role="group" aria-label={label}>
-      {all.map((k) => (
-        <button key={k} className={`btn small ${k === on ? 'on' : ''}`} aria-pressed={k === on} onClick={() => set(k)}>
-          {k}
-        </button>
-      ))}
-    </div>
-  )
-}
 
 /** One pebble for each cow. */
 export function PebbleHerd() {

@@ -4,6 +4,9 @@ Interactive lessons for teaching in the classroom and for students to use on the
 animations, graphs, real-life examples, "Think and Reflect" prompts with hidden answers, and questions that are checked automatically, with hints and
 step-by-step solutions.
 
+Chapter 1, **Orienting Yourself: The Use of Coordinates**, is complete: five lessons with a floor plan and points you can drag, Exercise Sets 1.1
+and 1.2, the end-of-chapter exercises, worked solutions, practice and a summary. One extra lesson covers midpoints, which the exercises need.
+
 Chapter 2, **Introduction to Linear Polynomials**, is complete: sections 2.1–2.6, every exercise set, the end-of-chapter exercises, full worked solutions to every textbook problem, an unlimited
 practice generator and a printable summary.
 
@@ -75,6 +78,7 @@ src/
     ch10/          Chapter 10: same structure, with the textbook data in data.ts
     ch11/          Chapter 11: same structure, with the algorithms in algo.ts
     ch12/          Chapter 12: same structure; figures use components/G.tsx, draggable boards use components/DragBoard.tsx
+    ch1/           Chapter 1: same structure; coordinate planes use components/Plane.tsx and lib/points.ts
     ch13/          Chapter 13: same structure; equations use lib/linear.ts
     ch14/          Chapter 14: same structure; 3D pictures use lib/solid.ts and components/Scene.tsx
 ```

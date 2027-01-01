@@ -70,6 +70,8 @@ interface Props {
   /** Space around the plot, in px. Increase it when axis numbers are long. */
   pad?: number
   ariaLabel?: string
+  /** Set when the graph contains things to operate, such as points that can be dragged. */
+  interactive?: boolean
 }
 
 function niceStep(range: number, px: number): number {
@@ -129,6 +131,7 @@ export function Graph({
   noGrid,
   pad,
   ariaLabel = 'Coordinate graph',
+  interactive = false,
 }: Props) {
   const s = makeScale(xMin, xMax, yMin, yMax, width, height, pad)
   const svgRef = useRef<SVGSVGElement>(null)
@@ -157,7 +160,7 @@ export function Graph({
       ref={svgRef}
       viewBox={`0 0 ${width} ${height}`}
       className="svgbox"
-      role="img"
+      role={interactive ? 'group' : 'img'}
       aria-label={ariaLabel}
       style={{ maxWidth: width, background: '#fff', borderRadius: 12, border: '1px solid var(--line)' }}
       onPointerDown={(e) => {
